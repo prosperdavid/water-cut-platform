@@ -137,9 +137,14 @@ function Historique() {
         <section className="history-list">
           {elementsFiltres.length === 0 ? (
             <div className="history-empty">
-              <ClipboardList size={40} aria-hidden="true" />
-              <strong>Aucun incident à afficher</strong>
-              <p>Les incidents correspondant à ce filtre apparaîtront ici lorsqu’ils seront disponibles.</p>
+              <span className="history-empty-icon"><ClipboardList size={25} aria-hidden="true" /></span>
+              <strong>{onglet === "MES" ? "Aucun signalement pour le moment" : "Aucun incident correspondant"}</strong>
+              <p>{onglet === "MES"
+                ? "Vos signalements apparaîtront ici. Partagez une coupure pour informer votre quartier."
+                : "Aucun incident ne correspond à ces filtres. Consultez la carte pour voir la situation actuelle."}</p>
+              <button type="button" className="history-empty-action" onClick={() => navigate(onglet === "MES" ? "/signaler" : "/carte")}>
+                {onglet === "MES" ? "Signaler une coupure" : "Voir la carte"}
+              </button>
             </div>
           ) : (
             elementsFiltres.map((incident) => (

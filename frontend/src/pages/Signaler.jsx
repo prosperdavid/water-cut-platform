@@ -339,7 +339,11 @@ function Signaler() {
           </div>
         </header>
 
-        <div className="reference-steps" aria-label="Étapes du signalement">
+        <div
+          className="reference-steps"
+          aria-label="Étapes du signalement"
+          style={{ "--report-progress": `${((etape - 1) / 2) * 100}%` }}
+        >
           {[["Informations",1],["Localisation",2],["Confirmation",3]].map(([label,index])=>(
             <div key={index} className={"reference-step" + (etape===index?" current":"") + (etape>index?" completed":"")}>
               <span className="reference-step-number">{index}</span><small>{label}</small>

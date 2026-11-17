@@ -43,6 +43,7 @@ export default function Profil() {
     </header>
     <section className="reference-profile-person">
       <div className="reference-profile-avatar">{initials||"C"}</div>
+      <small className="reference-profile-kicker">Espace habitant</small>
       <h2>{name}</h2>
       <p>Habitant · Toliara</p>
     </section>
